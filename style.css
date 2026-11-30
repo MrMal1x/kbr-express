@@ -338,3 +338,16 @@ footer {
   padding: 6px 14px; border-radius: 999px;
   font-size: .9rem;
 }
+
+/* ===== Презентабельная шапка с фото ===== */
+.hero {
+  color: #fff;
+  background:
+    linear-gradient(180deg, rgba(11,46,79,0.25) 0%, rgba(11,46,79,0.55) 70%, rgba(11,46,79,0.75) 100%),
+    url('img/hero.jpg') center/cover no-repeat,
+    linear-gradient(180deg, #4a90e2 0%, #2a6ea8 100%);
+  border-radius: 0 0 40px 40px;
+  box-shadow: 0 10px 40px rgba(26,42,64,0.18);
+}
+.hero h1 { text-shadow: 0 2px 16px rgba(0,0,0,0.45); }
+.hero .subtitle { text-shadow: 0 1px 10px rgba(0,0,0,0.4); }
