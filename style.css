@@ -1,5 +1,21 @@
 * { box-sizing: border-box; margin: 0; padding: 0; }
 
+/* ===== Светлая шапка с воздушной дымкой ===== */
+.hero {
+  min-height: 360px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  color: #1a2a40; /* Тёмно-синий, но не чёрный — лучше читается на светлом */
+  padding: 60px 20px;
+  background:
+    radial-gradient(1100px 400px at 20% 0%, rgba(74, 144, 226, 0.28) 0%, transparent 65%),
+    radial-gradient(900px 380px at 85% 20%, rgba(135, 196, 255, 0.32) 0%, transparent 55%),
+    linear-gradient(180deg, #eef6ff 0%, #ffffff 45%, #f5faff 100%);
+  border-radius: 0 0 32px 32px;
+  box-shadow: 0 12px 36px rgba(26, 42, 64, 0.08);
+}
 body {
   font-family: 'Segoe UI', system-ui, -apple-system, Roboto, sans-serif;
   background: #eef2f7;
