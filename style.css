@@ -351,3 +351,17 @@ footer {
 }
 .hero h1 { text-shadow: 0 2px 16px rgba(0,0,0,0.45); }
 .hero .subtitle { text-shadow: 0 1px 10px rgba(0,0,0,0.4); }
+
+/* ===== Шапка: усиленная шторка для светлого фото ===== */
+.hero {
+  background:
+    linear-gradient(180deg, rgba(11,46,79,0.55) 0%, rgba(11,46,79,0.45) 40%, rgba(11,46,79,0.72) 100%),
+    url('img/hero.jpg') center/cover no-repeat,
+    linear-gradient(180deg, #4a90e2 0%, #2a6ea8 100%);
+}
+.hero h1 {
+  text-shadow: 0 2px 18px rgba(0,0,0,0.6), 0 0 40px rgba(0,0,0,0.35);
+}
+.hero .subtitle {
+  text-shadow: 0 1px 12px rgba(0,0,0,0.55);
+}
