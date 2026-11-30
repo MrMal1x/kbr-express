@@ -365,3 +365,14 @@ footer {
 .hero .subtitle {
   text-shadow: 0 1px 12px rgba(0,0,0,0.55);
 }
+
+/* ===== Вариант: тёмный текст на светлом фото ===== */
+.hero {
+  color: #0b2e4f;
+  background:
+    linear-gradient(180deg, rgba(255,255,255,0.35) 0%, rgba(255,255,255,0.55) 100%),
+    url('img/hero.jpg') center/cover no-repeat,
+    linear-gradient(180deg, #dceeff 0%, #c8e2f7 100%);
+}
+.hero h1 { text-shadow: 0 1px 6px rgba(255,255,255,0.9); }
+.hero .play-btn { background: #0b2e4f; color: #fff; border: none; }
