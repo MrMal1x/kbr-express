@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html><body>
+<h3>Голоса на этом устройстве</h3>
+<ul id="list"></ul>
+<script>
+function show(){
+  var v = speechSynthesis.getVoices();
+  var ul = document.getElementById("list");
+  ul.innerHTML = "";
+  v.forEach(function(x){
+    var li = document.createElement("li");
+    li.textContent = x.name + " | " + x.lang;
+    ul.appendChild(li);
+  });
+}
+speechSynthesis.onvoiceschanged = show;
+show();
+</script>
+</body></html>

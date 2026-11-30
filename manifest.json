@@ -1,0 +1,10 @@
+{
+  "name": "Кабардино-Балкарский Экспресс",
+  "short_name": "КБ Экспресс",
+  "description": "Туристический проект по Кабардино-Балкарии: маршруты, аудиогид, локации.",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#f5f8fb",
+  "theme_color": "#0b2e4f",
+  "icons": []
+}
