@@ -1,27 +1,9 @@
-const CACHE = "kbr-express-v102";
+const CACHE = "kbr-express-v103";
 
 const ASSETS = [
   "./", "./index.html", "./style.css", "./app.js", "./manifest.json",
   "./kbr.geojson",
-  "./img/hero.jpg",
-  "./img/nalchik.jpg",
-  "./img/elbrus.jpg",
-  "./img/chegem.jpg",
-  "./img/narzan.jpg",
-  "./img/lakes.jpg",
-  "./img/ethno.jpg",
-  "./img/chateau.jpg",
-  "./img/abai-su.jpg",
-  "./img/sultan.jpg",
-  "./img/rynok.jpg",
-  "./audio/intro.mp3",
-  "./audio/nalchik.mp3",
-  "./audio/elbrus.mp3",
-  "./audio/chegem.mp3",
-  "./audio/narzan.mp3",
-  "./audio/lakes.mp3",
-  "./audio/ethno.mp3",
-  "./audio/chateau.mp3"
+  "./img/hero.jpg"
 ];
 
 self.addEventListener("install", function(e){
