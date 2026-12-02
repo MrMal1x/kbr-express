@@ -1,4 +1,4 @@
-const CACHE = "kbr-express-v103";   // поднимать при каждой правке app.js / style.css / index.html
+const CACHE = "kbr-express-v102";
 
 const ASSETS = [
   "./", "./index.html", "./style.css", "./app.js", "./manifest.json",
@@ -22,9 +22,6 @@ const ASSETS = [
   "./audio/lakes.mp3",
   "./audio/ethno.mp3",
   "./audio/chateau.mp3"
-  "./audio/abai-su.mp3"
-  "./audio/sultan.mp3"
-  "./audio/rynok.mp3"
 ];
 
 self.addEventListener("install", function(e){
