@@ -2,7 +2,10 @@
 
 body { font-family: 'Segoe UI', system-ui, -apple-system, Roboto, sans-serif; background: #eef2f7; color: #1a2634; line-height: 1.6; }
 
-.hero { min-height: 340px; display: flex; align-items: center; justify-content: center; text-align: center; color: #fff; padding: 56px 20px; background: radial-gradient(1200px 400px at 20% 0%, #2a6ea8 0%, transparent 60%), radial-gradient(900px 380px at 85% 20%, #7fb2d9 0%, transparent 55%), linear-gradient(180deg, #0b2e4f 0%, #123c66 60%, #0b2e4f 100%); border-radius: 0 0 28px 28px; box-shadow: 0 10px 30px rgba(11,46,79,.35); }
+.hero { min-height: 340px; display: flex; align-items: center; justify-content: center; text-align: center; color: #fff; padding: 56px 20px; background:
+  linear-gradient(180deg, rgba(11,46,79,0.55) 0%, rgba(11,46,79,0.45) 40%, rgba(11,46,79,0.72) 100%),
+  url('img/hero.jpg') center/cover no-repeat,
+  linear-gradient(180deg, #4a90e2 0%, #2a6ea8 100%); border-radius: 0 0 28px 28px; box-shadow: 0 10px 30px rgba(11,46,79,.35); }
 .hero h1 { font-size: clamp(1.9rem, 6vw, 3rem); line-height: 1.15; margin: 14px 0; letter-spacing: .5px; text-shadow: 0 2px 14px rgba(0,0,0,.35); }
 .hero .hero-tag { display: inline-block; font-size: .8rem; text-transform: uppercase; letter-spacing: 2px; opacity: .9; border: 1px solid rgba(255,255,255,.4); padding: 6px 14px; border-radius: 999px; margin: 0; }
 .hero .subtitle { max-width: 560px; margin: 0 auto 22px; font-size: 1.05rem; opacity: .92; }
