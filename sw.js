@@ -1,9 +1,19 @@
-const CACHE = "kbr-express-v101";   // поднимать при каждой правке app.js / style.css / index.html
+const CACHE = "kbr-express-v102";   // поднимать при каждой правке app.js / style.css / index.html
 
 const ASSETS = [
   "./", "./index.html", "./style.css", "./app.js", "./manifest.json",
   "./kbr.geojson",
   "./img/hero.jpg",
+  "./img/nalchik.jpg",
+  "./img/elbrus.jpg",
+  "./img/chegem.jpg",
+  "./img/narzan.jpg",
+  "./img/lakes.jpg",
+  "./img/ethno.jpg",
+  "./img/chateau.jpg",
+  "./img/abai-su.jpg",
+  "./img/sultan.jpg",
+  "./img/rynok.jpg",
   "./audio/intro.mp3",
   "./audio/nalchik.mp3",
   "./audio/elbrus.mp3",
