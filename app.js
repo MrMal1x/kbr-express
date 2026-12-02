@@ -69,14 +69,17 @@ const DAYS = [
 ];
 const HOTELS = [
   { id:"sindika", title:"Спа-отель «Синдика»", emoji:"🏨", 
+    lat:43.4852, lng:43.6050,
     short:"Ресторан с меню «шведский стол» и заказными блюдами.",
     price:"от 4200 ₽/сутки",
     text:"Спа-отель «Синдика» в Нальчике. На территории работает ресторан с разнообразным сытным меню — как по системе «шведский стол», так и по заказному. Стоимость проживания — от 4200 рублей в сутки." },
   { id:"azimut", title:"«АЗИМУТ Отель Нальчик»", emoji:"🏨", 
+    lat:43.4820, lng:43.6115,
     short:"Фитнес-центр, бассейн, SPA, парковка и бесплатный Wi-Fi.",
     price:"от 4000 ₽/сутки",
     text:"«АЗИМУТ Отель Нальчик». Здесь созданы все условия для комфортного отдыха. В распоряжении гостей высокоскоростной интернет, бесплатная парковка, живописный сад и терраса для загара. Есть фитнес-центр, крытый бассейн, сауна и SPA-комплекс. Стоимость проживания — от 4000 рублей в сутки." },
   { id:"park-hotel", title:"Парк-отель «Нальчик»", emoji:"🌳", 
+    lat:43.5010, lng:43.6300,
     short:"Рядом с Курортным озером, парком, зоопарком и рестораном.",
     price:"от 4500 ₽/сутки",
     text:"Парк-отель «Нальчик» расположен в микрорайоне Долинск, рядом с Курортным озером и Источником. В 300 метрах находится ресторан «Звезда Долинска» с европейской и кавказской кухней. Рядом городской парк, зоопарк и парк аттракционов. Стоимость проживания — от 4500 рублей в сутки." }
@@ -179,6 +182,23 @@ if (typeof L !== "undefined") {
     fetch('kbr.geojson').then(function(res){ return res.json(); }).then(function(data){
       L.geoJSON(data, { style: { color: '#f4a620', weight: 3, opacity: 0.9, fillColor: '#0b2e4f', fillOpacity: 0.12, dashArray: '8 6' } }).addTo(map);
     }).catch(function(err){ console.warn('borders:', err); });
+      // Маркеры отелей на карте
+      if (typeof HOTELS !== "undefined") {
+        var hotelIcon = L.divIcon({
+          className: 'hotel-marker',
+          html: '<div class="hotel-pin"><span>🏨</span></div>',
+          iconSize: [34, 34], iconAnchor: [17, 34], popupAnchor: [0, -34]
+        });
+        HOTELS.forEach(function(h){
+          var hm = L.marker([h.lat, h.lng], { icon: hotelIcon }).addTo(map);
+            hm.bindPopup(
+              '<b>🏨 ' + h.title + '</b><br>' +
+              '<span style="font-size:.85rem">' + h.short + '</span><br>' +
+              '<b style="color:#2a9d8f">' + h.price + '</b>'
+            );
+            markers['hotel-' + h.id] = hm;
+          });
+      }
   } catch(e) { console.warn('borders outer:', e); }
 }
 
