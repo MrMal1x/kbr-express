@@ -114,16 +114,7 @@ if (listEl) {
     var card = document.createElement("div");
     card.className = "location-card";
     card.innerHTML =
-      '<div class="location-image"><img alt="' + loc.title + '" id="01a238b9-4d04-777a-9187-6ea1dc29fa81"></div>' +
-      '<div class="location-body">' +
-        '<h3>' + loc.title + '</h3>' +
-        '<p>' + loc.short + '</p>' +
-        '<p class="loc-price">📅 День ' + loc.day + ' · ' + loc.price + '</p>' +
-        '<div class="location-actions">' +
-          '<button data-audio="' + loc.id + '">▶ Слушать</button>' +
-          '<button class="secondary" data-map="' + loc.id + '">📍 На карте</button>' +
-        '</div>' +
-      '</div>';
+      '<div class="location-image"><img alt="' + loc.title + '" id="01a238c3-925c-7965-80d0-8405d740f959"></div>' + '<div class="location-body">' + '<h3>' + loc.title + '</h3>' + '<p>' + loc.short + '</p>' + '<p class="loc-price">📅 День ' + loc.day + ' · ' + loc.price + '</p>' + '<div class="location-actions">' + '<button data-audio="' + loc.id + '">▶ Слушать</button>' + '<button class="secondary" data-map="' + loc.id + '">📍 На карте</button>' + '</div>' + '</div>';
     listEl.appendChild(card);
   });
 }
