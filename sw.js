@@ -1,4 +1,4 @@
-const CACHE = "kbr-express-v100";   // поднимать при каждой правке app.js / style.css / index.html
+const CACHE = "kbr-express-v101";   // поднимать при каждой правке app.js / style.css / index.html
 
 const ASSETS = [
   "./", "./index.html", "./style.css", "./app.js", "./manifest.json",
