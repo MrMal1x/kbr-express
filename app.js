@@ -108,13 +108,21 @@ const DAYS = [
 })();
 
 const listEl = document.getElementById("location-list");
-const listEl = document.getElementById("location-list");
 if (listEl) {
   LOCATIONS.forEach(function(loc){
     var card = document.createElement("div");
     card.className = "location-card";
     card.innerHTML =
-      '<div class="location-image"><img alt="' + loc.title + '" id="01a238c3-925c-7965-80d0-8405d740f959"></div>' + '<div class="location-body">' + '<h3>' + loc.title + '</h3>' + '<p>' + loc.short + '</p>' + '<p class="loc-price">📅 День ' + loc.day + ' · ' + loc.price + '</p>' + '<div class="location-actions">' + '<button data-audio="' + loc.id + '">▶ Слушать</button>' + '<button class="secondary" data-map="' + loc.id + '">📍 На карте</button>' + '</div>' + '</div>';
+      '<div class="location-image"><img alt="' + loc.title + '" id="01a2386e-7c24-7507-86fa-ca84df8dbb91"></div>' +
+      '<div class="location-body">' +
+        '<h3>' + loc.title + '</h3>' +
+        '<p>' + loc.short + '</p>' +
+        '<p class="loc-price">📅 День ' + loc.day + ' · ' + loc.price + '</p>' +
+        '<div class="location-actions">' +
+          '<button data-audio="' + loc.id + '">▶ Слушать</button>' +
+          '<button class="secondary" data-map="' + loc.id + '">📍 На карте</button>' +
+        '</div>' +
+      '</div>';
     listEl.appendChild(card);
   });
 }
