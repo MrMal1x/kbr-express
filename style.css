@@ -115,3 +115,7 @@ footer { text-align: center; padding: 24px; font-size: 0.8rem; color: #7a8a9a; }
   content: attr(data-emoji);
   font-size: 2.2rem;
 }
+/* Блок отелей */
+.hotels h2 { font-size: 1.3rem; margin-bottom: 16px; color: #0a2540; }
+.hotels .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 18px; }
+.hotels .location-image { height: 120px; background: linear-gradient(135deg, #2a9d8f 0%, #0b5c53 100%); }
