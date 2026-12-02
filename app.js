@@ -108,12 +108,13 @@ const DAYS = [
 })();
 
 const listEl = document.getElementById("location-list");
+const listEl = document.getElementById("location-list");
 if (listEl) {
   LOCATIONS.forEach(function(loc){
     var card = document.createElement("div");
     card.className = "location-card";
     card.innerHTML =
-      '<div class="location-image"><img alt="' + loc.title + '" id="01a238af-0d5d-74a1-b83e-00ffa22964a2"></div>' +
+      '<div class="location-image"><img alt="' + loc.title + '" id="01a238b9-4d04-777a-9187-6ea1dc29fa81"></div>' +
       '<div class="location-body">' +
         '<h3>' + loc.title + '</h3>' +
         '<p>' + loc.short + '</p>' +
