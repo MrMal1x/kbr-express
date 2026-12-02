@@ -113,7 +113,7 @@ if (listEl) {
     var card = document.createElement("div");
     card.className = "location-card";
     card.innerHTML =
-      '<div class="location-image"><img alt="' + loc.title + '" id="01a2388c-e604-78b8-ac8b-fc8a92515d3e"></div>' +
+      '<div class="location-image"><img alt="' + loc.title + '" id="01a238af-0d5d-74a1-b83e-00ffa22964a2"></div>' +
       '<div class="location-body">' +
         '<h3>' + loc.title + '</h3>' +
         '<p>' + loc.short + '</p>' +
