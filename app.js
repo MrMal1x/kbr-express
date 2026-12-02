@@ -37,8 +37,8 @@ const LOCATIONS = [
     day:5, transport:"Аренда авто с водителем, горные дороги", price:"Вход: бесплатно" },
   { id:"rynok", title:"Центральный рынок Нальчика", img:"rynok.jpg", lat:43.485, lng:43.610,
     short:"Сыры, мёд, специи и домашние сладости — гастрономический финал.",
-    text:"Центральный рынок Нальчика — настоящий праздник для всех органов чувств. Яркие прилавки со специями, горы свежих овощей, ароматные травы и, конечно, сыры: балкарский сыр — бишлакъ, кабардинский рассольный, копчёные сорта. Здесь же — знаменитый балкарский мёд и домашние сладости. Рынок на Кавказе — не просто место покупок. Это душа города: здесь слышишь настоящий ритм жизни региона, пробуешь вкус, который ни с чем не спутаешь, и уносишь с собой не сувенир, а кусочек Кабардино-Балкарии. ",
-    day:5, transport:"Такси по городу", price:"Бесплатно" },
+    text:"Центральный рынок Нальчика — настоящий праздник для всех органов чувств. Яркие прилавки со специями, горы свежих овощей, ароматные травы и, конечно, сыры: балкарский сыр — бишлакъ, кабардинский рассольный, копчёные сорта. Здесь же — знаменитый балкарский мёд и домашние сладости. Рынок на Кавказе — не просто место покупок. Это душа города: здесь слышишь настоящий ритм жизни региона, пробуешь вкус, который ни с чем не спутаешь, и уносишь с собой не сувенир, а кусочек Кабардино-Балкарии. Легенды у рынка нет — и не надо. Легенды живут в горах. Здесь живёт вкус.",
+    day:5, transport:"Такси по городу", price:"Бесплатно" }
 ];
 
 const DAYS = [
@@ -96,7 +96,6 @@ const DAYS = [
     el.appendChild(div);
   });
 
-  // Итог считается из DAYS, а не хардкодом
   var totalSum = DAYS.reduce(function(s, d){
     return s + parseInt(d.total.replace(/[^0-9]/g, ''), 10);
   }, 0);
@@ -114,15 +113,15 @@ if (listEl) {
     var card = document.createElement("div");
     card.className = "location-card";
     card.innerHTML =
-      '<div class="location-image"><img alt="' + loc.title + '" id="01a2386a-d793-717f-9605-80668485826e"></div>' +
-      '<div class="location-body">' + 
-        '<h3>' + loc.title + '</h3>' + 
-        '<p>' + loc.short + '</p>' + 
-        '<p class="loc-price">📅 День ' + loc.day + ' · ' + loc.price + '</p>' + 
-        '<div class="location-actions">' + 
-          '<button data-audio="' + loc.id + '">▶ Слушать</button>' + 
-          '<button class="secondary" data-map="' + loc.id + '">📍 На карте</button>' + 
-        '</div>' + 
+      '<div class="location-image"><img alt="' + loc.title + '" id="01a2386e-7c24-7507-86fa-ca84df8dbb91"></div>' +
+      '<div class="location-body">' +
+        '<h3>' + loc.title + '</h3>' +
+        '<p>' + loc.short + '</p>' +
+        '<p class="loc-price">📅 День ' + loc.day + ' · ' + loc.price + '</p>' +
+        '<div class="location-actions">' +
+          '<button data-audio="' + loc.id + '">▶ Слушать</button>' +
+          '<button class="secondary" data-map="' + loc.id + '">📍 На карте</button>' +
+        '</div>' +
       '</div>';
     listEl.appendChild(card);
   });
@@ -184,7 +183,6 @@ function _restoreBtn(btn) {
 }
 
 function playAudio(src, fallbackText, btnEl) {
-  // Повторный клик по той же кнопке — стоп
   if (_currentAudio && _currentBtn === btnEl) {
     _currentAudio.pause();
     _currentAudio.currentTime = 0;
@@ -193,7 +191,6 @@ function playAudio(src, fallbackText, btnEl) {
     _restoreBtn(btnEl);
     return;
   }
-  // Сброс предыдущего плеера
   if (_currentAudio) {
     _currentAudio.pause();
     _currentAudio.currentTime = 0;
@@ -236,7 +233,6 @@ function speakFallback(text) {
     if (mv) u.voice = mv;
     window.speechSynthesis.speak(u);
   }
-  // Голоса подгружаются асинхронно — ждём, если список пуст
   if (window.speechSynthesis.getVoices().length === 0) {
     window.speechSynthesis.onvoiceschanged = trySpeak;
   } else {
