@@ -67,6 +67,40 @@ const DAYS = [
     transport:"Такси по городу", transportCost:"~2 500 ₽/день",
     tickets:"—", total:"~2 500 ₽" }
 ];
+const HOTELS = [
+  { id:"sindika", title:"Спа-отель «Синдика»", emoji:"🏨", 
+    short:"Ресторан с меню «шведский стол» и заказными блюдами.",
+    price:"от 4200 ₽/сутки",
+    text:"Спа-отель «Синдика» в Нальчике. На территории работает ресторан с разнообразным сытным меню — как по системе «шведский стол», так и по заказному. Стоимость проживания — от 4200 рублей в сутки." },
+  { id:"azimut", title:"«АЗИМУТ Отель Нальчик»", emoji:"🏨", 
+    short:"Фитнес-центр, бассейн, SPA, парковка и бесплатный Wi-Fi.",
+    price:"от 4000 ₽/сутки",
+    text:"«АЗИМУТ Отель Нальчик». Здесь созданы все условия для комфортного отдыха. В распоряжении гостей высокоскоростной интернет, бесплатная парковка, живописный сад и терраса для загара. Есть фитнес-центр, крытый бассейн, сауна и SPA-комплекс. Стоимость проживания — от 4000 рублей в сутки." },
+  { id:"park-hotel", title:"Парк-отель «Нальчик»", emoji:"🌳", 
+    short:"Рядом с Курортным озером, парком, зоопарком и рестораном.",
+    price:"от 4500 ₽/сутки",
+    text:"Парк-отель «Нальчик» расположен в микрорайоне Долинск, рядом с Курортным озером и Источником. В 300 метрах находится ресторан «Звезда Долинска» с европейской и кавказской кухней. Рядом городской парк, зоопарк и парк аттракционов. Стоимость проживания — от 4500 рублей в сутки." }
+];
+
+(function renderHotels(){
+  var el = document.getElementById("hotels-list");
+  if (!el) return;
+  HOTELS.forEach(function(h){
+    var card = document.createElement("div");
+    card.className = "location-card";
+    card.innerHTML =
+      '<div class="location-image" style="font-size:3rem;">' + h.emoji + '</div>' +
+      '<div class="location-body">' +
+        '<h3>' + h.title + '</h3>' +
+        '<p>' + h.short + '</p>' +
+        '<p class="loc-price">💰 ' + h.price + '</p>' +
+        '<div class="location-actions">' +
+          '<button data-audio-hotel="' + h.id + '">▶ Слушать</button>' +
+        '</div>' +
+      '</div>';
+    el.appendChild(card);
+  });
+})();
 
 (function renderDays(){
   var el = document.getElementById("days-list");
@@ -177,6 +211,17 @@ function speakFallback(text) {
 
 if (listEl) {
   listEl.addEventListener("click", function(e){
+    var hotelsEl = document.getElementById("hotels-list");
+    if (hotelsEl) {
+      hotelsEl.addEventListener("click", function(e){
+        var btn = e.target.closest("button");
+        if (!btn) return;
+        if (btn.dataset.audioHotel) {
+          var h = HOTELS.find(function(x){ return x.id === btn.dataset.audioHotel; });
+          if (h) playAudio("audio/" + h.id + ".mp3", h.text, btn);
+          }
+      });
+    }
     var btn = e.target.closest("button");
     if (!btn) return;
     if (btn.dataset.map && map) {
