@@ -126,7 +126,13 @@ if (typeof L !== "undefined") {
     var num = i + 1;
     var icon = L.divIcon({ className: 'tourist-marker', html: '<div class="tourist-pin"><span>' + num + '</span></div>', iconSize: [36, 36], iconAnchor: [18, 36], popupAnchor: [0, -36] });
     var m = L.marker([loc.lat, loc.lng], { icon: icon }).addTo(map);
-    m.bindPopup('<b>' + num + '. ' + loc.title + '</b><br><span style="font-size:.85rem">' + loc.short + '</span>');
+    m.bindPopup(
+  '<img src="img/' + loc.id + '.jpg" ' +
+  'style="width:100%;max-width:240px;height:140px;object-fit:cover;border-radius:8px;margin-bottom:8px;display:block" ' +
+  'onerror="this.style.display=\'none\'">' +
+  '<b>' + num + '. ' + loc.title + '</b><br>' +
+  '<span style="font-size:.85rem">' + loc.short + '</span>'
+);
     markers[loc.id] = m;
   });
   var coords = LOCATIONS.map(function(l){ return [l.lat, l.lng]; });
