@@ -1,7 +1,3 @@
-<!DOCTYPE html>
-<html><body>
-<h3>Голоса на этом устройстве</h3>
-<ul id="list"></ul>
 <script>
 function show(){
   var v = speechSynthesis.getVoices();
@@ -14,6 +10,4 @@ function show(){
   });
 }
 speechSynthesis.onvoiceschanged = show;
-show();
 </script>
-</body></html>
