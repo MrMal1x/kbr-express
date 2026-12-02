@@ -89,7 +89,11 @@ const HOTELS = [
     var card = document.createElement("div");
     card.className = "location-card";
     card.innerHTML =
-      '<div class="location-image" style="font-size:3rem;">' + h.emoji + '</div>' +
+      // Вот тут добавляем тег img по аналогии с локациями
+      '<div class="location-image">' +
+        '<img src="img/' + h.id + '.jpg" alt="' + h.title + '" loading="lazy" ' +
+        'onerror="this.style.display=\'none\';this.parentNode.classList.add(\'no-img\');this.parentNode.setAttribute(\'data-emoji\',\'' + h.emoji + '\')">' +
+      '</div>' +
       '<div class="location-body">' +
         '<h3>' + h.title + '</h3>' +
         '<p>' + h.short + '</p>' +
