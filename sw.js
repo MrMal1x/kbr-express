@@ -12,6 +12,9 @@ const ASSETS = [
   "./audio/lakes.mp3",
   "./audio/ethno.mp3",
   "./audio/chateau.mp3"
+  "./audio/abai-su.mp3"
+  "./audio/sultan.mp3"
+  "./audio/rynok.mp3"
 ];
 
 self.addEventListener("install", function(e){
