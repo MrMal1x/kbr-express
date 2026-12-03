@@ -1,4 +1,4 @@
-const CACHE = "kbr-express-v110";
+const CACHE = "kbr-express-v111";
 
 const ASSETS = [
   "./", "./index.html", "./style.css", "./app.js", "./manifest.json",
@@ -27,7 +27,12 @@ self.addEventListener("fetch", function(e){
   e.respondWith(
     caches.match(e.request).then(function(cached){
       return cached || fetch(e.request).then(function(resp){
-        return caches.open(CACHE).then(function(cache){ cache.put(e.request, resp.clone()); return resp; });
+        // Кэшируем ТОЛЬКО успешные ответы, 404 не кэшируем
+        if (resp.status === 200) {
+          var copy = resp.clone();
+          caches.open(CACHE).then(function(cache){ cache.put(e.request, copy); });
+        }
+        return resp;
       }).catch(function(){ return cached; });
     })
   );
