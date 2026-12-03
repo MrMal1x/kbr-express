@@ -27,7 +27,6 @@ self.addEventListener("fetch", function(e){
   e.respondWith(
     caches.match(e.request).then(function(cached){
       return cached || fetch(e.request).then(function(resp){
-        // Кэшируем ТОЛЬКО успешные ответы, 404 не кэшируем
         if (resp.status === 200) {
           var copy = resp.clone();
           caches.open(CACHE).then(function(cache){ cache.put(e.request, copy); });
