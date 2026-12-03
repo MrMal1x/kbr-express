@@ -235,17 +235,6 @@ function speakFallback(text) {
 
 if (listEl) {
   listEl.addEventListener("click", function(e){
-    var hotelsEl = document.getElementById("hotels-list");
-    if (hotelsEl) {
-      hotelsEl.addEventListener("click", function(e){
-        var btn = e.target.closest("button");
-        if (!btn) return;
-        if (btn.dataset.audioHotel) {
-          var h = HOTELS.find(function(x){ return x.id === btn.dataset.audioHotel; });
-          if (h) playAudio("audio/" + h.id + ".mp3", h.text, btn);
-          }
-      });
-    }
     var btn = e.target.closest("button");
     if (!btn) return;
     if (btn.dataset.map && map) {
@@ -262,4 +251,15 @@ if (listEl) {
       if (loc2) playAudio("audio/" + loc2.id + ".mp3", loc2.text, btn);
     }
   });
+  var hotelsEl = document.getElementById("hotels-list");
+    if (hotelsEl) {
+      hotelsEl.addEventListener("click", function(e){
+        var btn = e.target.closest("button");
+        if (!btn) return;
+        if (btn.dataset.audioHotel) {
+          var h = HOTELS.find(function(x){ return x.id === btn.dataset.audioHotel; });
+        if (h) playAudio("audio/" + h.id + ".mp3", h.text, btn);
+      }
+    });
+}
 }
