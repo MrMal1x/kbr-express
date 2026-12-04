@@ -1,4 +1,4 @@
-const CACHE = "kbr-express-v114";
+const CACHE = "kbr-express-v115";
 
 const ASSETS = [
   "./", "./index.html", "./style.css", "./app.js", "./manifest.json",
