@@ -196,3 +196,12 @@ footer { text-align: center; padding: 24px; font-size: 0.8rem; color: #7a8a9a; }
   transition: background 0.2s;
 }
 .hotel-site-btn:hover { background: #d4e6f5; }
+
+.aviasales-widget {
+  margin-top: 12px;
+  background: #fff;
+  border-radius: 12px;
+  overflow: hidden;
+  border: 1px solid #e0e8f0;
+  padding: 8px;
+}
